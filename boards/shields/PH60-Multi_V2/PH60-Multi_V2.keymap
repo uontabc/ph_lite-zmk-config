@@ -12,9 +12,9 @@
  * 因为默认物理布局已是 HHKB，ZMK 在 source == dest 时直接使用 1:1 索引：
  *   - Row 0 (0..14)  : 15 键，其中 idx 13 = 最右上角(x=1400)，idx 14 = 倒数第 2 颗(x=1300)
  *   - Row 1 (15..28) : 14 键，其中 idx 28 = Enter 上方 1.5U (HHKB BSPC)
- *   - Row 2 (29..41) : 13 键，其中 idx 29 = A 左侧 1.75U (HHKB Ctrl/Esc)
- *   - Row 3 (42..55) : 14 键，其中 idx 43 = ISO 占位(HHKB 未焊轴)，idx 55 = 右下角 Fn
- *   - Row 4 (56..62) :  7 键，LGUI(1U) / LALT(1.5U) / 7U SPACE(3 槽) / Fn(1.5U) / RALT(1U)
+ *   - Row 2 (29..41) : 13 键，其中 idx 29 = A 左侧 1.75U (HHKB LCtrl)
+ *   - Row 3 (42..55) : 14 键，其中 idx 43 = ISO 占位(HHKB 未焊轴)，idx 55 = 右下角 Fn1
+ *   - Row 4 (56..62) :  7 键，LGUI(1U) / LALT(1.5U) / 7U SPACE(3 槽) / RALT(1.5U) / RGUI(1U)
  *   - Virtual (63..65): 保留 3 槽使 ZMK_KEYMAP_LEN == 66，兼容切回 ANSI/ISO/WK/WKL
  */
 
@@ -61,7 +61,6 @@
         };
 
         // Fast mod-tap — balanced, 150ms, quick-tap 100ms
-        // 默认用于 A 左侧 Ctrl/Esc：Vim 切回 Esc 后紧接 j/k 不易误判为 Ctrl+j
         ht_fast: ht_fast {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -160,12 +159,12 @@
         default_layer {
             display-name = "Base";
             bindings = <
-&kp ESC             &kp N1   &kp N2   &kp N3    &kp N4    &kp N5    &kp N6    &kp N7 &kp N8 &kp N9    &kp N0  &kp MINUS &kp EQUAL &kp GRAVE &kp BSLH
-&kp TAB             &kp Q    &kp W    &kp E     &kp R     &kp T     &kp Y     &kp U  &kp I  &kp O     &kp P   &kp LBKT  &kp RBKT  &kp BSPC
-&ht_fast LCTRL ESC  &kp A    &kp S    &kp D     &kp F     &kp G     &kp H     &kp J  &kp K  &kp L     &kp SEMI &kp SQT            &kp RET
-&kp LSHFT           &trans   &kp Z    &kp X     &kp C     &kp V     &kp B     &kp N  &kp M  &kp COMMA &kp DOT &kp SLASH           &kp RSHFT &mo 1
-                    &kp LGUI &kp LALT           &kp SPACE           &kp SPACE        &kp SPACE        &kp RALT &kp RGUI
-                                                                                                      &kp CAPS &kp RALT &kp RCTRL
+&kp ESC   &kp N1   &kp N2   &kp N3    &kp N4    &kp N5    &kp N6    &kp N7 &kp N8 &kp N9    &kp N0  &kp MINUS &kp EQUAL &kp GRAVE &kp BSLH
+&kp TAB   &kp Q    &kp W    &kp E     &kp R     &kp T     &kp Y     &kp U  &kp I  &kp O     &kp P   &kp LBKT  &kp RBKT  &kp BSPC
+&kp LCTRL &kp A    &kp S    &kp D     &kp F     &kp G     &kp H     &kp J  &kp K  &kp L     &kp SEMI &kp SQT            &kp RET
+&kp LSHFT &trans   &kp Z    &kp X     &kp C     &kp V     &kp B     &kp N  &kp M  &kp COMMA &kp DOT &kp SLASH           &kp RSHFT &mo 1
+          &kp LGUI &kp LALT           &kp SPACE           &kp SPACE        &kp SPACE        &kp RALT &kp RGUI
+                                                                                            &kp CAPS &kp RALT &kp RCTRL
             >;
         };
 
@@ -176,7 +175,7 @@
             bindings = <
 &kp GRAVE &kp F1   &kp F2   &kp F3    &kp F4    &kp F5 &kp F6   &kp F7     &kp F8     &kp F9     &kp F10    &kp F11    &kp F12 &kp INS &studio_unlock
 &kp CAPS  &trans   &trans   &trans    &trans    &trans &kp HOME &kp PG_DN  &kp PG_UP  &kp END    &kp PSCRN  &trans     &trans  &kp DEL
-&kp LCTRL &trans   &trans   &trans    &trans    &tog 3 &kp LEFT &kp DOWN   &kp UP     &kp RIGHT  &trans     &trans             &trans
+&trans    &trans   &trans   &trans    &trans    &tog 3 &kp LEFT &kp DOWN   &kp UP     &kp RIGHT  &trans     &trans             &trans
 &trans    &trans   &trans   &trans    &trans    &tog 4 &mo 2    &kp C_PREV &kp C_PP   &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE     &trans  &trans
           &trans   &trans             &trans           &trans              &trans                &trans     &trans
                                                                                                  &trans     &trans     &trans
@@ -196,13 +195,13 @@
             >;
         };
 
-        // Layer 3: Game（Fn1 + G 开关；纯 LCtrl 零延迟、屏蔽左右 Win，保留右下角 Fn1 用于退出）
+        // Layer 3: Game（Fn1 + G 开关；屏蔽左右 Win 防误触，保留右下角 Fn1 用于退出）
         game_layer {
             display-name = "Game";
             bindings = <
 &trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&kp LCTRL &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans        &trans
+&trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans        &trans
 &trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans        &trans &trans
           &none  &trans        &trans        &trans        &trans        &trans &none
                                                                          &trans &trans &trans
