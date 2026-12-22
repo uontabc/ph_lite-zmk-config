@@ -156,11 +156,11 @@
         compatible = "zmk,keymap";
 
         // Layer 0: Base（日常 / 编程 / Vim）
-        // 注：Row 0 末尾两键顺序是 [idx 13 = 最右上 DEL] [idx 14 = 倒数第 2 颗 \]
+        // 注：Row 0 末尾两键顺序是 [idx 13 = 最右上 `~] [idx 14 = 倒数第 2 颗 \]
         default_layer {
             display-name = "Base";
             bindings = <
-&kp GRAVE           &kp N1   &kp N2   &kp N3    &kp N4    &kp N5    &kp N6    &kp N7 &kp N8 &kp N9    &kp N0  &kp MINUS &kp EQUAL &kp DEL   &kp BSLH
+&kp ESC             &kp N1   &kp N2   &kp N3    &kp N4    &kp N5    &kp N6    &kp N7 &kp N8 &kp N9    &kp N0  &kp MINUS &kp EQUAL &kp GRAVE &kp BSLH
 &kp TAB             &kp Q    &kp W    &kp E     &kp R     &kp T     &kp Y     &kp U  &kp I  &kp O     &kp P   &kp LBKT  &kp RBKT  &kp BSPC
 &ht_fast LCTRL ESC  &kp A    &kp S    &kp D     &kp F     &kp G     &kp H     &kp J  &kp K  &kp L     &kp SEMI &kp SQT            &kp RET
 &kp LSHFT           &trans   &kp Z    &kp X     &kp C     &kp V     &kp B     &kp N  &kp M  &kp COMMA &kp DOT &kp SLASH           &kp RSHFT &mo 1
@@ -169,14 +169,14 @@
             >;
         };
 
-        // Layer 1: Function（双区导航 / F区 / 媒体 / 层入口 / Studio 解锁）
+        // Layer 1: Function（右手 HJKL + Y/U/I/O 导航 / F区 / 媒体 / 层入口 / Studio 解锁）
         // 注：Row 0 末尾两键顺序是 [idx 13 = 最右上 INS] [idx 14 = 倒数第 2 颗 UNLOCK]
         function_layer {
             display-name = "Function";
             bindings = <
-&kp ESC   &kp F1   &kp F2   &kp F3    &kp F4    &kp F5 &kp F6   &kp F7     &kp F8     &kp F9     &kp F10    &kp F11    &kp F12 &kp INS &studio_unlock
-&kp CAPS  &kp HOME &kp UP   &kp END   &kp PG_UP &trans &kp HOME &kp PG_DN  &kp PG_UP  &kp END    &kp PSCRN  &trans     &trans  &kp DEL
-&kp LCTRL &kp LEFT &kp DOWN &kp RIGHT &kp PG_DN &tog 3 &kp LEFT &kp DOWN   &kp UP     &kp RIGHT  &trans     &trans             &trans
+&kp GRAVE &kp F1   &kp F2   &kp F3    &kp F4    &kp F5 &kp F6   &kp F7     &kp F8     &kp F9     &kp F10    &kp F11    &kp F12 &kp INS &studio_unlock
+&kp CAPS  &trans   &trans   &trans    &trans    &trans &kp HOME &kp PG_DN  &kp PG_UP  &kp END    &kp PSCRN  &trans     &trans  &kp DEL
+&kp LCTRL &trans   &trans   &trans    &trans    &tog 3 &kp LEFT &kp DOWN   &kp UP     &kp RIGHT  &trans     &trans             &trans
 &trans    &trans   &trans   &trans    &trans    &tog 4 &mo 2    &kp C_PREV &kp C_PP   &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE     &trans  &trans
           &trans   &trans             &trans           &trans              &trans                &trans     &trans
                                                                                                  &trans     &trans     &trans
@@ -196,14 +196,14 @@
             >;
         };
 
-        // Layer 3: Game（Fn + G 开关；纯 LCtrl 零延迟、左上 Esc、右上 `、屏蔽 Win 与右 1.5U Fn）
+        // Layer 3: Game（Fn + G 开关；纯 LCtrl 零延迟、屏蔽 Win 与右 1.5U Fn，Esc/` 继承自 Base）
         game_layer {
             display-name = "Game";
             bindings = <
-&kp ESC   &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp GRAVE &trans
+&trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &kp LCTRL &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans        &trans
-&trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans        &trans    &mo 1
+&trans    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans        &trans &mo 1
           &none  &trans        &trans        &trans        &trans        &none  &trans
                                                                          &trans &trans &trans
             >;
