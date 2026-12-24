@@ -155,7 +155,7 @@
         compatible = "zmk,keymap";
 
         // Layer 0: Base（贴近普通 60% 右上区 + 保留 HHKB 左区）
-        // 注：Row 0 末尾两键 [idx 13, idx 14] 均为 BSPC（等效 2U 退格）；Row 1 右端 [idx 28] 为 \
+        // 注：Row 0 末尾两键 [idx 13, idx 14] 均为 BSPC（等效 2U 退格）；Row 1 右端 [idx 28] 为 BSLH（反斜杠）
         default_layer {
             display-name = "Base";
             bindings = <
